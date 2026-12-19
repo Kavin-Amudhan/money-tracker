@@ -126,7 +126,7 @@ function AppShell() {
         <div className="flex-1 min-w-0">
           {activeTab === 'overview' && <OverviewPage />}
           {activeTab === 'ledger' && <LedgerPage searchInputRef={ledgerSearchRef} />}
-          {(activeTab === 'accounts' || activeTab === 'investments') && <AccountsPage />}
+          {activeTab === 'accounts' && <AccountsPage />}
           {activeTab === 'subscriptions' && <SubscriptionsPage />}
           {activeTab === 'debts' && debtsEnabled && <DebtsPage />}
           {activeTab === 'settings' && <SettingsPage />}

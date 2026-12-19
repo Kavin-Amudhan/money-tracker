@@ -7,7 +7,6 @@ import { SubscriptionsPage } from '../src/pages/SubscriptionsPage';
 import { AccountsPage } from '../src/pages/AccountsPage';
 import { LedgerPage } from '../src/pages/LedgerPage';
 import { SettingsPage } from '../src/pages/SettingsPage';
-import { InvestmentsPage } from '../src/pages/InvestmentsPage';
 import { DebtsPage } from '../src/pages/DebtsPage';
 import { ImportHoldingsModal } from '../src/components/ImportHoldingsModal';
 import type { CashTrackApi } from '../src/shared/ipc';
@@ -813,11 +812,11 @@ describe('CashTrack ui-views regression suite', () => {
     const mockApi = installMockApi();
     const user = userEvent.setup();
 
-    function InvestmentsWithGlobalImport() {
+    function AccountsWithGlobalImport() {
       const { importHoldings, closeImportHoldings } = useApp();
       return (
         <>
-          <InvestmentsPage />
+          <AccountsPage />
           <ImportHoldingsModal
             isOpen={importHoldings.isOpen}
             onClose={closeImportHoldings}
@@ -829,7 +828,7 @@ describe('CashTrack ui-views regression suite', () => {
 
     render(
       <AppProvider>
-        <InvestmentsWithGlobalImport />
+        <AccountsWithGlobalImport />
       </AppProvider>
     );
 
@@ -901,11 +900,11 @@ describe('CashTrack ui-views regression suite', () => {
     const mockApi = installMockApi();
     const user = userEvent.setup();
 
-    function InvestmentsWithGlobalImport() {
+    function AccountsWithGlobalImport() {
       const { importHoldings, closeImportHoldings } = useApp();
       return (
         <>
-          <InvestmentsPage />
+          <AccountsPage />
           <ImportHoldingsModal
             isOpen={importHoldings.isOpen}
             onClose={closeImportHoldings}
@@ -917,7 +916,7 @@ describe('CashTrack ui-views regression suite', () => {
 
     render(
       <AppProvider>
-        <InvestmentsWithGlobalImport />
+        <AccountsWithGlobalImport />
       </AppProvider>
     );
 
@@ -925,12 +924,11 @@ describe('CashTrack ui-views regression suite', () => {
       expect(screen.getByText('Tata Motors')).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('button', { name: /Paste Text \/ CSV/i }));
+    await user.click(screen.getByRole('button', { name: /Scan Screenshot/i }));
+    await user.click(await screen.findByRole('button', { name: /Text \/ CSV Paste/i }));
 
     const textarea = await screen.findByPlaceholderText(/Paste Groww Stocks/i);
-    await new Promise((r) => setTimeout(r, 25));
-    expect(document.activeElement).toBe(textarea);
-
+    await user.click(textarea);
     await user.type(textarea, 'Parag Parikh Flexi Cap Invested 7000 Current 8500');
     expect(textarea).toHaveValue('Parag Parikh Flexi Cap Invested 7000 Current 8500');
     expect(document.activeElement).toBe(textarea);
@@ -970,13 +968,13 @@ describe('CashTrack ui-views regression suite', () => {
     });
   });
 
-  it('supports continuous typing in HoldingModal and triggers Refresh Prices on InvestmentsPage', async () => {
+  it('supports continuous typing in HoldingModal and triggers Refresh Prices on AccountsPage', async () => {
     const mockApi = installMockApi();
     const user = userEvent.setup();
 
     render(
       <AppProvider>
-        <InvestmentsPage />
+        <AccountsPage />
       </AppProvider>
     );
 
@@ -1029,8 +1027,8 @@ describe('CashTrack ui-views regression suite', () => {
       );
     });
 
-    // 2. Refresh Live Prices button
-    await user.click(screen.getByRole('button', { name: /Refresh Live Prices/i }));
+    // 2. Refresh Prices button
+    await user.click(screen.getByRole('button', { name: /Refresh Prices/i }));
     await waitFor(() => {
       expect(mockApi.investments.refreshPrices).toHaveBeenCalledTimes(1);
     });

@@ -116,9 +116,7 @@ export function Sidebar() {
       <nav className="flex-1 px-2.5 space-y-0.5 overflow-y-auto" aria-label="Main navigation">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive =
-            activeTab === item.id ||
-            (item.id === 'accounts' && activeTab === 'investments');
+          const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
