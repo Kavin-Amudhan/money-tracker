@@ -1,13 +1,11 @@
 import React from 'react';
 import {
   CalendarClock,
-  Camera,
   HandCoins,
   LayoutDashboard,
   ListOrdered,
   Moon,
   Settings,
-  Sparkles,
   Sun,
   Wallet,
 } from 'lucide-react';
@@ -31,8 +29,6 @@ export function Sidebar() {
   const {
     activeTab,
     navigateTo,
-    openQuickDump,
-    openImportHoldings,
     recurring,
     debts,
     settings,
@@ -65,7 +61,7 @@ export function Sidebar() {
       />
 
       {/* Brand header */}
-      <div className="px-4 pb-3 flex items-center justify-between">
+      <div className="px-4 pt-1 pb-4 border-b border-zinc-200 dark:border-[#27272a] flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center shadow-sm">
             <span className="text-xs font-bold tracking-tight">₹</span>
@@ -81,39 +77,11 @@ export function Sidebar() {
         </div>
       </div>
 
-      {/* Dual quick-action buttons */}
-      <div className="px-3 pb-3 space-y-1.5">
-        <button
-          type="button"
-          onClick={() => openQuickDump('', false)}
-          className="w-full flex items-center justify-between gap-2 rounded-lg border border-zinc-200 dark:border-[#27272a] bg-white dark:bg-[#18181b] hover:border-zinc-300 dark:hover:border-zinc-600 px-3 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-100 shadow-sm transition-colors group"
-        >
-          <span className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-sky-500 group-hover:text-sky-400 transition-colors" />
-            <span>Quick Dump</span>
-          </span>
-          <kbd className="rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
-            Ctrl+K
-          </kbd>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => openImportHoldings('screenshot')}
-          className="w-full flex items-center justify-between gap-2 rounded-lg border border-zinc-200 dark:border-[#27272a] bg-white dark:bg-[#18181b] hover:border-emerald-500/40 dark:hover:border-emerald-500/40 px-3 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-100 shadow-sm transition-colors group"
-        >
-          <span className="flex items-center gap-2">
-            <Camera className="w-3.5 h-3.5 text-emerald-500 group-hover:text-emerald-400 transition-colors" />
-            <span>Scan Groww</span>
-          </span>
-          <kbd className="rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
-            Ctrl+I
-          </kbd>
-        </button>
-      </div>
-
       {/* Navigation */}
-      <nav className="flex-1 px-2.5 space-y-0.5 overflow-y-auto" aria-label="Main navigation">
+      <nav
+        className="flex-1 px-2.5 py-3 space-y-0.5 overflow-y-auto"
+        aria-label="Main navigation"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;

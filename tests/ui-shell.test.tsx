@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -774,5 +774,35 @@ describe('App global keyboard shortcuts', () => {
     expect(
       await screen.findByRole('heading', { name: /Settings/i })
     ).toBeInTheDocument();
+  });
+
+  it('omits removed Sidebar and Overview action buttons while keeping Ctrl+K Quick Dump working', async () => {
+    const user = userEvent.setup();
+    const mockApi = createMockApi({
+      settings: { onboardingCompleted: true },
+      overview: POPULATED_OVERVIEW,
+      holdings: SAMPLE_HOLDINGS,
+    });
+    window.cashtrack = mockApi;
+
+    render(<App />);
+
+    await screen.findByText('Total Net Worth');
+
+    const sidebar = screen.getByRole('complementary');
+    expect(within(sidebar).queryByRole('button', { name: /Quick Dump/i })).not.toBeInTheDocument();
+    expect(within(sidebar).queryByRole('button', { name: /Scan Groww/i })).not.toBeInTheDocument();
+    expect(sidebar.querySelectorAll('kbd').length).toBe(0);
+
+    const main = screen.getByRole('main');
+    expect(
+      within(main).queryByRole('button', { name: /Scan Groww Screenshot/i })
+    ).not.toBeInTheDocument();
+    expect(within(main).queryByRole('button', { name: /Manual Entry/i })).not.toBeInTheDocument();
+    expect(within(main).getByPlaceholderText(/Quick dump:/i)).toBeInTheDocument();
+
+    await user.keyboard('{Control>}k{/Control}');
+    expect(await screen.findByRole('heading', { name: 'Quick Dump' })).toBeInTheDocument();
+    expect(await screen.findByPlaceholderText(/had 45 chai/i)).toBeInTheDocument();
   });
 });

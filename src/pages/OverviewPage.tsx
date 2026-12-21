@@ -2,12 +2,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Camera,
   Check,
   Flame,
   HandCoins,
   Landmark,
-  Plus,
   RefreshCw,
   Sparkles,
   TrendingDown,
@@ -52,7 +50,6 @@ export function OverviewPage() {
     revision,
     refreshAll,
     openQuickDump,
-    openImportHoldings,
     navigateTo,
     notify,
   } = useApp();
@@ -211,51 +208,26 @@ export function OverviewPage() {
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-5">
-      {/* Top Action Strip: Quick Dump + Scan Groww Screenshot + Manual Entry */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
-        <form
-          onSubmit={handleInlineDump}
-          className="flex-1 flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-[#27272a] bg-white dark:bg-[#111114] px-3.5 py-2 shadow-sm focus-within:border-sky-500/60 focus-within:ring-2 focus-within:ring-sky-500/20 transition-all"
+      {/* Inline Quick Dump Bar */}
+      <form
+        onSubmit={handleInlineDump}
+        className="w-full flex items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-[#27272a] bg-white dark:bg-[#111114] pl-4 pr-2.5 py-2 shadow-sm focus-within:border-sky-500/60 focus-within:ring-2 focus-within:ring-sky-500/20 transition-all"
+      >
+        <Sparkles className="w-4 h-4 text-sky-500 shrink-0" />
+        <input
+          type="text"
+          value={inlineInput}
+          onChange={(e) => setInlineInput(e.target.value)}
+          placeholder='Quick dump: "45 chai cash, 280 swiggy on upi, withdrew 500 atm" — press Enter'
+          className="flex-1 min-w-0 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="shrink-0 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
         >
-          <Sparkles className="w-4 h-4 text-sky-500 shrink-0" />
-          <input
-            type="text"
-            value={inlineInput}
-            onChange={(e) => setInlineInput(e.target.value)}
-            placeholder='Quick dump: "45 chai cash, 280 swiggy on upi, withdrew 500 atm" — press Enter'
-            className="flex-1 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="shrink-0 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-2.5 py-1 text-xs font-semibold hover:opacity-90 transition-opacity"
-          >
-            {inlineInput.trim() ? 'Parse' : 'Open'}
-          </button>
-        </form>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => openImportHoldings('screenshot')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 text-xs font-semibold shadow-sm transition-colors"
-          >
-            <Camera className="w-3.5 h-3.5" />
-            Scan Groww Screenshot (Ctrl+I)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setEditingTx(null);
-              setTxModalOpen(true);
-            }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 dark:border-[#27272a] bg-white dark:bg-[#18181b] hover:bg-zinc-50 dark:hover:bg-zinc-800/70 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Manual Entry
-          </button>
-        </div>
-      </div>
+          {inlineInput.trim() ? 'Parse' : 'Open'}
+        </button>
+      </form>
 
       {/* 4 Equal-Weight Hero KPI cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
