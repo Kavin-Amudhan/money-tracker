@@ -59,7 +59,7 @@ Most personal finance apps either lock your transactions behind cloud subscripti
 │   ├── components/             # Modals (QuickDump, ImportHoldings, Reconcile, Transfer, Debt, Onboarding) & UI primitives
 │   ├── state/AppContext.tsx    # App state & keyboard shortcuts
 │   └── shared/                 # Shared TypeScript types and INR formatting utilities
-├── tests/                      # Vitest unit, DB integration, parser, investment, and React UI suites (73 tests)
+├── tests/                      # Vitest unit, DB integration, parser, investment, and React UI suites (74 tests)
 └── scripts/                    # Vite + esbuild build scripts and Windows shortcut creator
 ```
 
@@ -77,7 +77,7 @@ npm run dev
 # Typecheck both renderer and Electron/Node configs
 npm run typecheck
 
-# Run full Vitest unit, DB, parser, and UI regression suite (73 tests)
+# Run full Vitest unit, DB, parser, and UI regression suite (74 tests)
 npm test
 
 # Production build (dist/ + dist-electron/)
